@@ -2,10 +2,11 @@
 """
 WoolPool Proxy Hunter
 Scrapes public HTTP/HTTPS proxies from multiple live sources every 30 minutes,
-runs a loose 2-stage latency filter, and tracks per-platform usability across:
-  - trace.moe
-  - catbox.moe
-  - yandex.com/images
+deduplicates across all sources + existing Firestore/local pools, runs a loose
+2-stage latency filter, tracks per-platform usability (trace.moe, catbox, yandex),
+and syncs deduplicated pools to Firestore:
+  - system_config/proxy_pool
+  - system_config/trace_moe_pool
 
 Retention rule:
   A proxy banned/blocked on one platform stays in the pool for the others.
@@ -77,6 +78,95 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def dedupe_preserve_order(items: List[str]) -> List[str]:
+    seen = set()
+    out = []
+    for raw in items:
+        p = str(raw or "").strip()
+        if not p or not PROXY_RE.fullmatch(p) or p in seen:
+            continue
+        seen.add(p)
+        out.append(p)
+    return out
+
+
+def init_firestore():
+    sa_raw = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "").strip()
+    if not sa_raw:
+        print("[FIREBASE] FIREBASE_SERVICE_ACCOUNT not set; skipping Firestore sync.")
+        return None
+    try:
+        import firebase_admin
+        from firebase_admin import credentials, firestore
+
+        if not firebase_admin._apps:
+            cred_dict = json.loads(sa_raw)
+            cred = credentials.Certificate(cred_dict)
+            firebase_admin.initialize_app(cred)
+        return firestore.client()
+    except Exception as exc:
+        print(f"[FIREBASE WARN] Failed to initialize Firestore: {exc}")
+        return None
+
+
+def load_firestore_proxies(db) -> List[str]:
+    if not db:
+        return []
+    found = []
+    for doc_id in ("proxy_pool", "trace_moe_pool"):
+        try:
+            snap = db.collection("system_config").document(doc_id).get()
+            if snap.exists:
+                data = snap.to_dict() or {}
+                found.extend(data.get("proxies") or [])
+        except Exception as exc:
+            print(f"[FIREBASE WARN] Could not read system_config/{doc_id}: {exc}")
+    deduped = dedupe_preserve_order(found)
+    print(f"[FIREBASE] Loaded {len(deduped)} unique existing proxies from Firestore.")
+    return deduped
+
+
+def sync_firestore_pools(db, final_pool: List[dict]) -> None:
+    if not db:
+        return
+    try:
+        from firebase_admin import firestore
+
+        all_proxies = dedupe_preserve_order([e["proxy"] for e in final_pool])
+        tracemoe_proxies = dedupe_preserve_order([
+            e["proxy"]
+            for e in sorted(
+                (x for x in final_pool if x["targets"]["tracemoe"]["ok"]),
+                key=lambda x: x["targets"]["tracemoe"]["ms"],
+            )
+        ])
+
+        db.collection("system_config").document("proxy_pool").set(
+            {
+                "proxies": all_proxies,
+                "count": len(all_proxies),
+                "updatedAt": firestore.SERVER_TIMESTAMP,
+            },
+            merge=True,
+        )
+
+        db.collection("system_config").document("trace_moe_pool").set(
+            {
+                "proxies": tracemoe_proxies,
+                "count": len(tracemoe_proxies),
+                "updatedAt": firestore.SERVER_TIMESTAMP,
+            },
+            merge=True,
+        )
+        print(
+            f"[FIREBASE] Synced deduplicated pools -> "
+            f"system_config/proxy_pool ({len(all_proxies)}), "
+            f"system_config/trace_moe_pool ({len(tracemoe_proxies)})"
+        )
+    except Exception as exc:
+        print(f"[FIREBASE WARN] Failed to sync Firestore pools: {exc}")
+
+
 def load_existing_pool(path: str = "proxies.json") -> Dict[str, dict]:
     if not os.path.exists(path):
         return {}
@@ -84,7 +174,11 @@ def load_existing_pool(path: str = "proxies.json") -> Dict[str, dict]:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         items = data.get("proxies", []) if isinstance(data, dict) else []
-        return {item["proxy"]: item for item in items if isinstance(item, dict) and "proxy" in item}
+        return {
+            item["proxy"]: item
+            for item in items
+            if isinstance(item, dict) and PROXY_RE.fullmatch(str(item.get("proxy", "")))
+        }
     except Exception as exc:
         print(f"[WARN] Could not load {path}: {exc}")
         return {}
@@ -173,7 +267,6 @@ async def check_base_latency(session: aiohttp.ClientSession, sem: asyncio.Semaph
         if ok and status < 400 and ms <= FAST_MS:
             return ms
 
-        # Bad/slow ms or borderline flake -> second-chance retest
         if (ok and status < 400 and ms <= MAX_LOOSE_MS) or (not ok and ms < MAX_LOOSE_MS):
             ok2, status2, ms2, _ = await probe_once(session, proxy, BASE_CHECK_URL, BASE_TIMEOUT_S)
             if ok2 and status2 < 400 and ms2 <= MAX_LOOSE_MS:
@@ -212,7 +305,6 @@ async def check_platforms(
 
     for target_name, (ok, status, ms, snippet) in zip(TARGETS.keys(), results):
         healthy = is_platform_healthy(target_name, ok, status, ms, snippet)
-        # Retry once if borderline slow/flaky on a platform
         if not healthy and ok and ms <= MAX_LOOSE_MS:
             ok2, status2, ms2, snippet2 = await probe_once(session, proxy, TARGETS[target_name], TARGET_TIMEOUT_S)
             if is_platform_healthy(target_name, ok2, status2, ms2, snippet2):
@@ -226,7 +318,6 @@ async def check_platforms(
         else:
             targets_out[target_name] = {"ok": False, "ms": 0, "fails": prev_fails + 1}
 
-    # Only leave the pool once unusable for everyone or straight-up dead
     if not any_ok:
         return None
 
@@ -239,40 +330,23 @@ async def check_platforms(
     }
 
 
-async def sync_firebase_if_configured(payload: dict) -> None:
-    rtdb_url = os.environ.get("FIREBASE_RTDB_URL", "").strip().rstrip("/")
-    rtdb_secret = os.environ.get("FIREBASE_RTDB_SECRET", "").strip()
-    if not rtdb_url:
-        return
-    endpoint = f"{rtdb_url}/proxy_pool.json" + (f"?auth={rtdb_secret}" if rtdb_secret else "")
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.put(endpoint, json=payload, timeout=aiohttp.ClientTimeout(total=15)) as resp:
-                print(f"[FIREBASE] Synced proxy_pool -> HTTP {resp.status}")
-    except Exception as exc:
-        print(f"[FIREBASE WARN] Sync failed: {exc}")
-
-
 async def main() -> None:
+    db = init_firestore()
     existing_pool = load_existing_pool("proxies.json")
-    print(f"[INIT] Existing pool size: {len(existing_pool)}")
+    firestore_existing = load_firestore_proxies(db)
+    print(f"[INIT] Local pool: {len(existing_pool)} | Firestore pool: {len(firestore_existing)}")
 
     connector = aiohttp.TCPConnector(limit=CONCURRENCY, ssl=False)
     async with aiohttp.ClientSession(connector=connector) as session:
         scraped = await scrape_all_sources(session)
 
-        # Always re-verify existing pool proxies first, then test fresh candidates
-        ordered_candidates = list(existing_pool.keys())
-        seen = set(ordered_candidates)
-        for p in scraped:
-            if p not in seen:
-                ordered_candidates.append(p)
-                seen.add(p)
-                if len(ordered_candidates) >= MAX_NEW_CANDIDATES:
-                    break
+        # Deduplicate across existing local pool + Firestore + newly scraped candidates
+        ordered_candidates = dedupe_preserve_order(
+            list(existing_pool.keys()) + firestore_existing + scraped
+        )[:MAX_NEW_CANDIDATES]
 
         sem = asyncio.Semaphore(CONCURRENCY)
-        print(f"[TEST] Running loose 2-stage latency probe on {len(ordered_candidates)} proxies...")
+        print(f"[TEST] Running loose 2-stage latency probe on {len(ordered_candidates)} unique proxies...")
         base_tasks = [check_base_latency(session, sem, p) for p in ordered_candidates]
         base_latencies = await asyncio.gather(*base_tasks)
 
@@ -323,13 +397,13 @@ async def main() -> None:
             f.write("\n".join(e["proxy"] for e in usable) + ("\n" if usable else ""))
 
     print(
-        f"[DONE] Saved {summary['total']} proxies | "
+        f"[DONE] Saved {summary['total']} unique proxies | "
         f"tracemoe={summary['counts']['tracemoe']} "
         f"catbox={summary['counts']['catbox']} "
         f"yandex={summary['counts']['yandex']}"
     )
 
-    await sync_firebase_if_configured(summary)
+    sync_firestore_pools(db, final_pool)
 
 
 if __name__ == "__main__":

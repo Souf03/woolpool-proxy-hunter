@@ -25,8 +25,7 @@ jobs:
 
       - name: Run Proxy Hunter
         env:
-          FIREBASE_RTDB_URL: ${{ secrets.FIREBASE_RTDB_URL }}
-          FIREBASE_RTDB_SECRET: ${{ secrets.FIREBASE_RTDB_SECRET }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python hunter.py
 
       - name: Commit and push updated proxy pool
