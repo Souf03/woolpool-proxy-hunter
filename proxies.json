@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-23T11:20:47Z",
-  "total": 28,
+  "updated_at": "2026-12-23T18:08:49Z",
+  "total": 39,
   "counts": {
-    "tracemoe": 20,
-    "catbox": 13,
-    "yandex": 15
+    "tracemoe": 25,
+    "catbox": 20,
+    "yandex": 26
   },
   "thresholds": {
     "fast_ms": 2500,
@@ -12,36 +12,243 @@
   },
   "proxies": [
     {
-      "proxy": "20.98.234.24:8080",
-      "url": "http://20.98.234.24:8080",
-      "latency_ms": 110,
+      "proxy": "34.48.185.219:9443",
+      "url": "http://34.48.185.219:9443",
+      "latency_ms": 42,
       "targets": {
         "tracemoe": {
           "ok": true,
-          "ms": 751,
+          "ms": 229,
           "fails": 0
         },
         "catbox": {
           "ok": false,
           "ms": 0,
-          "fails": 9
+          "fails": 1
         },
         "yandex": {
           "ok": true,
-          "ms": 793,
+          "ms": 1449,
           "fails": 0
         }
       },
-      "last_checked": "2026-12-23T11:20:32Z"
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
-      "proxy": "103.211.103.170:3128",
-      "url": "http://103.211.103.170:3128",
-      "latency_ms": 346,
+      "proxy": "116.80.49.179:6000",
+      "url": "http://116.80.49.179:6000",
+      "latency_ms": 315,
       "targets": {
         "tracemoe": {
           "ok": true,
-          "ms": 672,
+          "ms": 6300,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 6292,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 6935,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:34Z"
+    },
+    {
+      "proxy": "51.225.147.85:80",
+      "url": "http://51.225.147.85:80",
+      "latency_ms": 331,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 585,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 1194,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 735,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:27Z"
+    },
+    {
+      "proxy": "13.203.226.116:20023",
+      "url": "http://13.203.226.116:20023",
+      "latency_ms": 427,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1118,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:36Z"
+    },
+    {
+      "proxy": "13.245.161.189:34782",
+      "url": "http://13.245.161.189:34782",
+      "latency_ms": 439,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 4577,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:41Z"
+    },
+    {
+      "proxy": "108.137.124.195:34529",
+      "url": "http://108.137.124.195:34529",
+      "latency_ms": 443,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 5376,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 5378,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:34Z"
+    },
+    {
+      "proxy": "108.137.124.195:58998",
+      "url": "http://108.137.124.195:58998",
+      "latency_ms": 444,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 5377,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 5376,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "108.137.124.195:5243",
+      "url": "http://108.137.124.195:5243",
+      "latency_ms": 445,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 5377,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 5374,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:34Z"
+    },
+    {
+      "proxy": "13.245.183.150:8400",
+      "url": "http://13.245.183.150:8400",
+      "latency_ms": 448,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 2214,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:41Z"
+    },
+    {
+      "proxy": "108.137.124.195:2648",
+      "url": "http://108.137.124.195:2648",
+      "latency_ms": 449,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 5375,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 5375,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 5375,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:32Z"
+    },
+    {
+      "proxy": "13.203.208.22:5091",
+      "url": "http://13.203.208.22:5091",
+      "latency_ms": 465,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 885,
           "fails": 0
         },
         "catbox": {
@@ -51,16 +258,223 @@
         },
         "yandex": {
           "ok": true,
-          "ms": 795,
+          "ms": 929,
           "fails": 0
         }
       },
-      "last_checked": "2026-12-23T11:20:32Z"
+      "last_checked": "2026-12-23T18:08:32Z"
     },
     {
-      "proxy": "13.239.253.213:9306",
-      "url": "http://13.239.253.213:9306",
-      "latency_ms": 348,
+      "proxy": "13.203.208.22:52254",
+      "url": "http://13.203.208.22:52254",
+      "latency_ms": 465,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 909,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 3
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1112,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:32Z"
+    },
+    {
+      "proxy": "13.203.208.22:40975",
+      "url": "http://13.203.208.22:40975",
+      "latency_ms": 466,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 909,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 973,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        }
+      },
+      "last_checked": "2026-12-23T18:08:27Z"
+    },
+    {
+      "proxy": "13.233.81.236:8088",
+      "url": "http://13.233.81.236:8088",
+      "latency_ms": 468,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1338,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 1879,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1491,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:28Z"
+    },
+    {
+      "proxy": "13.203.226.116:32893",
+      "url": "http://13.203.226.116:32893",
+      "latency_ms": 471,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1037,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 879,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:32Z"
+    },
+    {
+      "proxy": "13.203.208.22:24714",
+      "url": "http://13.203.208.22:24714",
+      "latency_ms": 485,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 925,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 962,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 954,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:27Z"
+    },
+    {
+      "proxy": "13.203.226.116:7284",
+      "url": "http://13.203.226.116:7284",
+      "latency_ms": 530,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1108,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 894,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1041,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:27Z"
+    },
+    {
+      "proxy": "13.203.208.22:21218",
+      "url": "http://13.203.208.22:21218",
+      "latency_ms": 549,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1085,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 908,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 2
+        }
+      },
+      "last_checked": "2026-12-23T18:08:28Z"
+    },
+    {
+      "proxy": "13.203.208.22:27055",
+      "url": "http://13.203.208.22:27055",
+      "latency_ms": 550,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 3
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 908,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 946,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:28Z"
+    },
+    {
+      "proxy": "128.201.30.222:8666",
+      "url": "http://128.201.30.222:8666",
+      "latency_ms": 587,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1428,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1403,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "110.92.72.204:8081",
+      "url": "http://110.92.72.204:8081",
+      "latency_ms": 743,
       "targets": {
         "tracemoe": {
           "ok": false,
@@ -74,20 +488,20 @@
         },
         "yandex": {
           "ok": true,
-          "ms": 2911,
+          "ms": 5636,
           "fails": 0
         }
       },
-      "last_checked": "2026-12-23T11:20:37Z"
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
-      "proxy": "171.253.93.203:2056",
-      "url": "http://171.253.93.203:2056",
-      "latency_ms": 445,
+      "proxy": "103.161.16.194:60099",
+      "url": "http://103.161.16.194:60099",
+      "latency_ms": 955,
       "targets": {
         "tracemoe": {
           "ok": true,
-          "ms": 5173,
+          "ms": 1692,
           "fails": 0
         },
         "catbox": {
@@ -97,251 +511,182 @@
         },
         "yandex": {
           "ok": true,
-          "ms": 5882,
+          "ms": 1972,
           "fails": 0
         }
       },
-      "last_checked": "2026-12-23T11:20:32Z"
+      "last_checked": "2026-12-23T18:08:29Z"
+    },
+    {
+      "proxy": "103.153.63.146:8080",
+      "url": "http://103.153.63.146:8080",
+      "latency_ms": 965,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 3164,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:44Z"
+    },
+    {
+      "proxy": "125.27.218.12:8080",
+      "url": "http://125.27.218.12:8080",
+      "latency_ms": 980,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 4056,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "113.11.179.170:8080",
+      "url": "http://113.11.179.170:8080",
+      "latency_ms": 990,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 4227,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 4983,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "122.252.225.148:8080",
+      "url": "http://122.252.225.148:8080",
+      "latency_ms": 1010,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 3829,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 2586,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:34Z"
+    },
+    {
+      "proxy": "119.93.151.254:8081",
+      "url": "http://119.93.151.254:8081",
+      "latency_ms": 1207,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 5356,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "120.28.216.197:8082",
+      "url": "http://120.28.216.197:8082",
+      "latency_ms": 1953,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 5682,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "103.157.79.228:1080",
+      "url": "http://103.157.79.228:1080",
+      "latency_ms": 1995,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 3025,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
       "proxy": "103.165.41.114:3128",
       "url": "http://103.165.41.114:3128",
-      "latency_ms": 453,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1919,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:32Z"
-    },
-    {
-      "proxy": "13.233.81.236:8088",
-      "url": "http://13.233.81.236:8088",
-      "latency_ms": 475,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1302,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 2086,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1568,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:25Z"
-    },
-    {
-      "proxy": "13.245.183.150:8400",
-      "url": "http://13.245.183.150:8400",
-      "latency_ms": 501,
+      "latency_ms": 2006,
       "targets": {
         "tracemoe": {
           "ok": false,
           "ms": 0,
           "fails": 1
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 4137,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:38Z"
-    },
-    {
-      "proxy": "13.245.161.189:34782",
-      "url": "http://13.245.161.189:34782",
-      "latency_ms": 502,
-      "targets": {
-        "tracemoe": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 2863,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:36Z"
-    },
-    {
-      "proxy": "108.137.124.195:34529",
-      "url": "http://108.137.124.195:34529",
-      "latency_ms": 636,
-      "targets": {
-        "tracemoe": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 904,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:38Z"
-    },
-    {
-      "proxy": "20.235.56.94:8080",
-      "url": "http://20.235.56.94:8080",
-      "latency_ms": 643,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1460,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 16
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1563,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:32Z"
-    },
-    {
-      "proxy": "13.203.208.22:40975",
-      "url": "http://13.203.208.22:40975",
-      "latency_ms": 648,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 959,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 1048,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:25Z"
-    },
-    {
-      "proxy": "13.203.208.22:24714",
-      "url": "http://13.203.208.22:24714",
-      "latency_ms": 648,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1047,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 1048,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:25Z"
-    },
-    {
-      "proxy": "13.203.208.22:5091",
-      "url": "http://13.203.208.22:5091",
-      "latency_ms": 649,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1048,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 2
-        }
-      },
-      "last_checked": "2026-12-23T11:20:29Z"
-    },
-    {
-      "proxy": "13.203.208.22:27055",
-      "url": "http://13.203.208.22:27055",
-      "latency_ms": 649,
-      "targets": {
-        "tracemoe": {
-          "ok": false,
-          "ms": 0,
-          "fails": 2
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 1047,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:25Z"
-    },
-    {
-      "proxy": "13.203.208.22:52254",
-      "url": "http://13.203.208.22:52254",
-      "latency_ms": 650,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1047,
-          "fails": 0
         },
         "catbox": {
           "ok": false,
@@ -349,26 +694,72 @@
           "fails": 2
         },
         "yandex": {
+          "ok": true,
+          "ms": 6230,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "103.35.216.34:8080",
+      "url": "http://103.35.216.34:8080",
+      "latency_ms": 2006,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 4669,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
           "ok": false,
           "ms": 0,
           "fails": 1
         }
       },
-      "last_checked": "2026-12-23T11:20:26Z"
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
-      "proxy": "13.203.208.22:21218",
-      "url": "http://13.203.208.22:21218",
-      "latency_ms": 650,
+      "proxy": "103.18.78.229:8080",
+      "url": "http://103.18.78.229:8080",
+      "latency_ms": 2014,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 5028,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "103.123.85.89:8080",
+      "url": "http://103.123.85.89:8080",
+      "latency_ms": 2035,
       "targets": {
         "tracemoe": {
           "ok": false,
           "ms": 0,
-          "fails": 2
+          "fails": 1
         },
         "catbox": {
           "ok": true,
-          "ms": 1046,
+          "ms": 6831,
           "fails": 0
         },
         "yandex": {
@@ -377,67 +768,113 @@
           "fails": 1
         }
       },
-      "last_checked": "2026-12-23T11:20:25Z"
+      "last_checked": "2026-12-23T18:08:35Z"
+    },
+    {
+      "proxy": "119.17.211.204:8080",
+      "url": "http://119.17.211.204:8080",
+      "latency_ms": 2066,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 3895,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 6158,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        }
+      },
+      "last_checked": "2026-12-23T18:08:32Z"
+    },
+    {
+      "proxy": "111.119.162.248:10988",
+      "url": "http://111.119.162.248:10988",
+      "latency_ms": 2151,
+      "targets": {
+        "tracemoe": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "catbox": {
+          "ok": false,
+          "ms": 0,
+          "fails": 1
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 4930,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
       "proxy": "13.203.226.116:23520",
       "url": "http://13.203.226.116:23520",
-      "latency_ms": 738,
+      "latency_ms": 2384,
       "targets": {
         "tracemoe": {
           "ok": true,
-          "ms": 2233,
+          "ms": 3642,
           "fails": 0
         },
         "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 2
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:25Z"
-    },
-    {
-      "proxy": "13.203.226.116:45937",
-      "url": "http://13.203.226.116:45937",
-      "latency_ms": 738,
-      "targets": {
-        "tracemoe": {
           "ok": true,
-          "ms": 2232,
+          "ms": 2042,
           "fails": 0
         },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 3
-        },
         "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
+          "ok": true,
+          "ms": 4396,
+          "fails": 0
         }
       },
-      "last_checked": "2026-12-23T11:20:25Z"
+      "last_checked": "2026-12-23T18:08:31Z"
     },
     {
       "proxy": "13.203.226.116:7554",
       "url": "http://13.203.226.116:7554",
-      "latency_ms": 740,
+      "latency_ms": 2384,
       "targets": {
         "tracemoe": {
           "ok": false,
           "ms": 0,
-          "fails": 1
+          "fails": 2
         },
         "catbox": {
           "ok": true,
-          "ms": 2233,
+          "ms": 3962,
+          "fails": 0
+        },
+        "yandex": {
+          "ok": true,
+          "ms": 1292,
+          "fails": 0
+        }
+      },
+      "last_checked": "2026-12-23T18:08:32Z"
+    },
+    {
+      "proxy": "13.203.226.116:45937",
+      "url": "http://13.203.226.116:45937",
+      "latency_ms": 2413,
+      "targets": {
+        "tracemoe": {
+          "ok": true,
+          "ms": 1829,
+          "fails": 0
+        },
+        "catbox": {
+          "ok": true,
+          "ms": 2517,
           "fails": 0
         },
         "yandex": {
@@ -446,90 +883,21 @@
           "fails": 2
         }
       },
-      "last_checked": "2026-12-23T11:20:25Z"
+      "last_checked": "2026-12-23T18:08:35Z"
     },
     {
-      "proxy": "108.137.124.195:58998",
-      "url": "http://108.137.124.195:58998",
-      "latency_ms": 772,
+      "proxy": "103.178.41.46:9291",
+      "url": "http://103.178.41.46:9291",
+      "latency_ms": 3008,
       "targets": {
         "tracemoe": {
           "ok": true,
-          "ms": 1122,
+          "ms": 2908,
           "fails": 0
         },
         "catbox": {
           "ok": true,
-          "ms": 1122,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1123,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:24Z"
-    },
-    {
-      "proxy": "108.137.124.195:2648",
-      "url": "http://108.137.124.195:2648",
-      "latency_ms": 772,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1122,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 1123,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1122,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:24Z"
-    },
-    {
-      "proxy": "108.137.124.195:5243",
-      "url": "http://108.137.124.195:5243",
-      "latency_ms": 773,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1122,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 1122,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1122,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:24Z"
-    },
-    {
-      "proxy": "103.76.46.132:8080",
-      "url": "http://103.76.46.132:8080",
-      "latency_ms": 780,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 6934,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 6775,
+          "ms": 6687,
           "fails": 0
         },
         "yandex": {
@@ -538,122 +906,7 @@
           "fails": 1
         }
       },
-      "last_checked": "2026-12-23T11:20:31Z"
-    },
-    {
-      "proxy": "103.161.16.194:60099",
-      "url": "http://103.161.16.194:60099",
-      "latency_ms": 853,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 1152,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 3
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 1973,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:26Z"
-    },
-    {
-      "proxy": "116.80.49.179:6000",
-      "url": "http://116.80.49.179:6000",
-      "latency_ms": 1447,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 5223,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 4405,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 6574,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:30Z"
-    },
-    {
-      "proxy": "103.152.238.52:8080",
-      "url": "http://103.152.238.52:8080",
-      "latency_ms": 1662,
-      "targets": {
-        "tracemoe": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 6237,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:32Z"
-    },
-    {
-      "proxy": "103.76.46.131:8080",
-      "url": "http://103.76.46.131:8080",
-      "latency_ms": 1831,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 4814,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": true,
-          "ms": 5119,
-          "fails": 0
-        },
-        "yandex": {
-          "ok": true,
-          "ms": 5147,
-          "fails": 0
-        }
-      },
-      "last_checked": "2026-12-23T11:20:29Z"
-    },
-    {
-      "proxy": "124.106.39.123:8083",
-      "url": "http://124.106.39.123:8083",
-      "latency_ms": 2225,
-      "targets": {
-        "tracemoe": {
-          "ok": true,
-          "ms": 6806,
-          "fails": 0
-        },
-        "catbox": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        },
-        "yandex": {
-          "ok": false,
-          "ms": 0,
-          "fails": 1
-        }
-      },
-      "last_checked": "2026-12-23T11:20:32Z"
+      "last_checked": "2026-12-23T18:08:35Z"
     }
   ]
 }
